@@ -201,14 +201,16 @@ export default function TrainSeatMapPage({
       <motion.button
         key={seat.id}
         type="button"
-        whileTap={isAvailable ? { scale: 0.92 } : undefined}
+        whileHover={isAvailable ? { scale: 1.07, y: -2 } : undefined}
+        whileTap={isAvailable ? { scale: 0.90 } : undefined}
+        transition={{ type: "spring", stiffness: 380, damping: 24 }}
         disabled={!isAvailable}
         onClick={() => toggleSeat(seat)}
         className={`relative h-14 rounded-2xl px-2 flex flex-col items-center justify-center transition-all ${
           isSelected
-            ? "bg-[#0071E3] text-white shadow-md shadow-[#0071E3]/25 cursor-pointer"
+            ? "btn-primary shadow-md cursor-pointer"
             : isAvailable
-            ? "liquid-glass-pill hover:bg-white/85 dark:hover:bg-white/15 text-[var(--text-primary)] cursor-pointer"
+            ? "liquid-glass-pill liquid-glass-interactive hover:bg-white/85 dark:hover:bg-white/15 text-[var(--text-primary)] cursor-pointer"
             : isHeld
             ? "bg-amber-400/20 border border-amber-500/35 text-amber-700 dark:text-amber-300 cursor-not-allowed"
             : "bg-slate-400/15 border border-slate-400/20 text-[var(--text-muted)] line-through cursor-not-allowed"

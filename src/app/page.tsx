@@ -403,15 +403,16 @@ export default function HomePage() {
               return (
                 <motion.div
                   key={train.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ y: -3, scale: 1.006 }}
                   transition={{
                     type: "spring",
                     stiffness: 320,
-                    damping: 28,
+                    damping: 26,
                     delay: index * 0.04,
                   }}
-                  className="liquid-glass rounded-3xl p-5 sm:p-6 hover:shadow-lg transition-shadow"
+                  className="liquid-glass liquid-glass-interactive rounded-3xl p-5 sm:p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     {/* Train Header & Timeline Arc */}
@@ -467,7 +468,17 @@ export default function HomePage() {
                           <div className="w-full flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#0071E3]" />
                             <div className="flex-1 border-t-2 border-dashed border-[#0071E3]/40 relative">
-                              <TrainFront className="w-3.5 h-3.5 text-[#0071E3] absolute left-1/2 -translate-x-1/2 -top-2 bg-[var(--canvas-from)] rounded-full p-0.5" />
+                              <motion.div
+                                animate={{ x: ["-42%", "42%", "-42%"] }}
+                                transition={{
+                                  duration: 5.5,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute left-1/2 -top-2.5"
+                              >
+                                <TrainFront className="w-4 h-4 text-[#0071E3] bg-white/85 dark:bg-slate-900/80 rounded-full p-0.5 shadow-sm" />
+                              </motion.div>
                             </div>
                             <span className="w-2 h-2 rounded-full border-2 border-[#0071E3]" />
                           </div>

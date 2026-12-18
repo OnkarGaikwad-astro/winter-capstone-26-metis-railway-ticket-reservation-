@@ -10,8 +10,6 @@ export interface AuthUser {
 }
 
 interface AppContextValue {
-  theme: "light" | "dark";
-  toggleTheme: () => void;
   user: AuthUser | null;
   authLoading: boolean;
   refreshUser: () => Promise<void>;
@@ -24,33 +22,14 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("velorail-theme-v2");
-    if (saved === "dark") {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
-    } else {
-      setTheme("light");
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      localStorage.setItem("velorail-theme-v2", next);
-      if (next === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      return next;
-    });
+    document.documentElement.classList.remove("dark");
+    localStorage.removeItem("velorail-theme");
+    localStorage.removeItem("velorail-theme-v2");
   }, []);
 
   const refreshUser = useCallback(async () => {
@@ -81,8 +60,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
     <AppContext.Provider
       value={{
-        theme,
-        toggleTheme,
         user,
         authLoading,
         refreshUser,

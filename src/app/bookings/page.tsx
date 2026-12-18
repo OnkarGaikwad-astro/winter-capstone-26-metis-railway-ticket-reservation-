@@ -167,14 +167,19 @@ export default function BookingsPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((b) => (
-            <motion.div
-              key={b.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="liquid-glass rounded-3xl p-5 space-y-4 flex flex-col justify-between"
-            >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((b) => (
+              <motion.div
+                layout
+                key={b.id}
+                initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                whileHover={{ y: -3, scale: 1.01 }}
+                transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                className="liquid-glass liquid-glass-interactive rounded-3xl p-5 space-y-4 flex flex-col justify-between"
+              >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold tabular-nums tracking-wider px-2.5 py-1 rounded-full liquid-glass-pill">
@@ -253,8 +258,9 @@ export default function BookingsPage() {
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       )}
 
       {/* Cancellation Confirmation Modal */}

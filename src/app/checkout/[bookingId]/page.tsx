@@ -376,9 +376,19 @@ export default function CheckoutPage({
       </Link>
 
       {/* Hold Countdown Banner */}
-      <div className="liquid-glass-elevated rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 320, damping: 26 }}
+        className="liquid-glass-elevated liquid-glass-interactive rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
         <div className="flex items-center gap-4">
           <div className="relative w-20 h-20 flex items-center justify-center">
+            <motion.div
+              animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.15, 0.35] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0 rounded-full bg-[#2563eb]/20 blur-sm"
+            />
             <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
               <circle
                 cx="40"
@@ -425,7 +435,7 @@ export default function CheckoutPage({
           <div className="text-xs text-[var(--text-muted)]">Amount Due</div>
           <div className="text-2xl font-bold">{formatInr(booking.totalAmount)}</div>
         </div>
-      </div>
+      </motion.div>
 
       {error && (
         <div className="rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 px-4 py-3 text-xs font-medium">

@@ -4,12 +4,12 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { TrainFront, Sun, Moon, LogOut, ShieldCheck, Ticket, Search, User } from "lucide-react";
+import { TrainFront, LogOut, ShieldCheck, Ticket, Search, User } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme, toggleTheme, user, logout, openAuthModal } = useApp();
+  const { user, logout, openAuthModal } = useApp();
 
   const navItems = [
     { href: "/", label: "Discover", icon: Search, show: true },
@@ -68,19 +68,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <motion.button
-            whileTap={{ scale: 0.94 }}
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            {theme === "light" ? (
-              <Moon className="w-4 h-4" />
-            ) : (
-              <Sun className="w-4 h-4" />
-            )}
-          </motion.button>
-
           {user ? (
             <div className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full liquid-glass-pill">
               <div className="flex items-center gap-2">
