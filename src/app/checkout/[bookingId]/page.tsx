@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { formatInr, travelClassToLabel } from "@/lib/booking-helpers";
 import { getBerthInfo, getStationCode } from "@/lib/stations";
+import { VeloRailLogo } from "@/components/VeloRailLogo";
 
 interface BookingSeatItem {
   id: string;
@@ -224,9 +225,9 @@ export default function CheckoutPage({
         className="max-w-2xl mx-auto space-y-6"
       >
         <div className="liquid-glass-elevated rounded-[32px] overflow-hidden">
-          <div className="bg-gradient-to-r from-[#0071E3] to-[#2997FF] text-white px-6 py-5 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-6 h-6" />
+          <div className="bg-[#0369A1] text-white px-6 py-5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <VeloRailLogo className="w-9 h-9 ring-1 ring-white/30 rounded-xl" />
               <div>
                 <h1 className="text-base font-semibold heading-tight">
                   Boarding Pass Confirmed

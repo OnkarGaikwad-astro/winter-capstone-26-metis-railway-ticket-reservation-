@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, KeyRound } from "lucide-react";
 import { useApp } from "./ThemeProvider";
+import { VeloRailLogo } from "./VeloRailLogo";
 
 export function AuthModal() {
   const { authModalOpen, closeAuthModal, refreshUser } = useApp();
@@ -75,15 +76,18 @@ export function AuthModal() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="mb-6">
-              <h2 className="text-xl font-semibold heading-tight">
-                {mode === "login" ? "Sign in to VeloRail" : "Create Passenger Account"}
-              </h2>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">
-                {mode === "login"
-                  ? "Access your bookings, seat holds, and instant PNR passes."
-                  : "Join VeloRail for concurrency-safe railway reservations."}
-              </p>
+            <div className="mb-6 flex items-center gap-3">
+              <VeloRailLogo className="w-10 h-10 shrink-0" />
+              <div>
+                <h2 className="text-xl font-semibold heading-tight">
+                  {mode === "login" ? "Sign in to VeloRail" : "Create Passenger Account"}
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  {mode === "login"
+                    ? "Access your bookings, seat holds, and instant PNR passes."
+                    : "Join VeloRail for railway reservations."}
+                </p>
+              </div>
             </div>
 
             <div className="flex p-1 rounded-full liquid-glass-pill mb-5">

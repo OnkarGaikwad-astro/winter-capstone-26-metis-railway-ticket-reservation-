@@ -22,6 +22,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { useApp } from "@/components/ThemeProvider";
+import { VeloRailLogo } from "@/components/VeloRailLogo";
 import {
   POPULAR_STATIONS,
   QUICK_ROUTES,
@@ -152,9 +153,11 @@ export default function HomePage() {
           className="liquid-glass-elevated rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
-              <TrainFront className="w-3.5 h-3.5" />
-              VeloRail · Indian Railway Reservation
+            <div className="inline-flex items-center gap-2.5">
+              <VeloRailLogo className="w-8 h-8" />
+              <span className="text-xs font-semibold text-[var(--accent-blue)]">
+                VeloRail · Indian Railway Reservation
+              </span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold heading-tight text-[var(--text-primary)] leading-[1.08]">
               Reserve train berths with confidence and track every mile live.

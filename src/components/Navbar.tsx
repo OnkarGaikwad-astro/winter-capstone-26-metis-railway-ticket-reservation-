@@ -4,8 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { TrainFront, LogOut, ShieldCheck, Ticket, Search, User, Navigation, Settings } from "lucide-react";
+import { LogOut, ShieldCheck, Ticket, Search, User, Navigation, Settings } from "lucide-react";
 import { useApp } from "./ThemeProvider";
+import { VeloRailLogo } from "./VeloRailLogo";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -23,9 +24,7 @@ export function Navbar() {
     <header className="sticky top-4 z-40 mx-auto max-w-6xl px-4 sm:px-6">
       <nav className="liquid-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-full btn-primary flex items-center justify-center group-hover:scale-105 transition-transform">
-            <TrainFront className="w-4.5 h-4.5" />
-          </div>
+          <VeloRailLogo className="w-9 h-9 shadow-sm rounded-xl group-hover:scale-105 transition-transform" />
           <div className="leading-tight">
             <span className="font-semibold text-[15px] heading-tight block">
               VeloRail
