@@ -36,46 +36,50 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden sm:flex items-center gap-1 p-1 rounded-full liquid-glass-pill">
-          {navItems.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors"
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.9 }}
-                    className="absolute inset-0 rounded-full bg-white/85 dark:bg-white/15 shadow-sm"
-                  />
-                )}
-                <span
-                  className={`relative z-10 flex items-center gap-1.5 ${
-                    active ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
+        {user && (
+          <div className="hidden sm:flex items-center gap-1 p-1 rounded-full liquid-glass-pill">
+            {navItems.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="relative px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors"
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {item.label}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={{ type: "spring", stiffness: 340, damping: 28, mass: 0.85 }}
+                      className="absolute inset-0 rounded-full btn-primary"
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 flex items-center gap-1.5 transition-colors ${
+                      active ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
 
         <div className="flex items-center gap-2">
           {user ? (
-            <div className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full liquid-glass-pill">
+            <div className="flex items-center gap-1.5 pl-1.5 pr-1.5 py-1 rounded-full liquid-glass-pill">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-[#0071E3]/15 text-[#0071E3] flex items-center justify-center text-xs font-semibold">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
+                <img
+                  src="/spidy_icon.jpg"
+                  alt={user.name}
+                  className="w-7 h-7 rounded-full object-cover ring-1 ring-white/80 shadow-sm"
+                />
                 <div className="hidden md:block text-left leading-none pr-1">
                   <div className="text-xs font-medium text-[var(--text-primary)]">
                     {user.name.split(" ")[0]}
@@ -89,9 +93,10 @@ export function Navbar() {
                 whileTap={{ scale: 0.94 }}
                 onClick={logout}
                 title="Sign out"
-                className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[var(--text-secondary)] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Sign Out</span>
               </motion.button>
             </div>
           ) : (
@@ -107,32 +112,40 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Bottom Navigation Dock */}
-      <div className="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-sm">
-        <div className="liquid-glass-elevated rounded-full p-1.5 flex items-center justify-around">
-          {navItems.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex-1 py-2 rounded-full text-[11px] font-medium flex items-center justify-center gap-1.5 ${
-                  active
-                    ? "bg-[#0071E3] text-white shadow-sm"
-                    : "text-[var(--text-secondary)]"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {item.label}
-              </Link>
-            );
-          })}
+      {/* Mobile Bottom Navigation Dock (only when signed in) */}
+      {user && (
+        <div className="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] max-w-md">
+          <div className="liquid-glass-elevated rounded-full p-1 flex items-center justify-around gap-0.5">
+            {navItems.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              const Icon = item.icon;
+              const shortLabel =
+                item.href === "/track"
+                  ? "Track"
+                  : item.href === "/bookings"
+                  ? "Bookings"
+                  : item.label;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex-1 py-2 px-1.5 rounded-full text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                    active
+                      ? "btn-primary text-white"
+                      : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span className="truncate">{shortLabel}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

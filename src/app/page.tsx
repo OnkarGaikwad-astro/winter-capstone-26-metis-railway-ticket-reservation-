@@ -14,7 +14,14 @@ import {
   Wifi,
   Utensils,
   Zap,
+  Armchair,
+  Navigation,
+  Ticket,
+  User,
+  ShieldCheck,
+  ArrowDown,
 } from "lucide-react";
+import { useApp } from "@/components/ThemeProvider";
 import {
   POPULAR_STATIONS,
   QUICK_ROUTES,
@@ -58,6 +65,7 @@ function formatDateChip(iso: string, index: number) {
 }
 
 export default function HomePage() {
+  const { user, authLoading, openAuthModal } = useApp();
   const upcomingDates = useMemo(() => getUpcomingDates(7), []);
   const [source, setSource] = useState("");
   const [destination, setDestination] = useState("");
@@ -133,25 +141,185 @@ export default function HomePage() {
     return copy;
   }, [trains, sortBy]);
 
+  if (!authLoading && !user) {
+    return (
+      <div className="space-y-10 pb-12 pt-4">
+        {/* Totally Separate Pre-Sign-In Landing Page */}
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.9 }}
+          className="liquid-glass-elevated rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
+              <TrainFront className="w-3.5 h-3.5" />
+              VeloRail · Indian Railway Reservation
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-bold heading-tight text-[var(--text-primary)] leading-[1.08]">
+              Reserve train berths with confidence and track every mile live.
+            </h1>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl">
+              Search Express, Rajdhani, and Vande Bharat routes, choose exact berths on interactive coach maps, lock seats for 5 minutes, and download instant PDF boarding passes.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                type="button"
+                onClick={openAuthModal}
+                className="px-6 py-3 rounded-2xl btn-primary text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <User className="w-4 h-4" />
+                Sign In to Continue
+              </motion.button>
+            </div>
+          </div>
+
+          {/* Right Showcase Preview Card */}
+          <div className="lg:col-span-5 space-y-3">
+            <div className="liquid-glass-pill rounded-2xl p-4 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-mono font-bold text-[var(--accent-blue)]">
+                  #12951 · Tejas Rajdhani
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-semibold text-[10px]">
+                  On Time
+                </span>
+              </div>
+              <div className="flex items-center justify-between tabular-nums">
+                <div>
+                  <div className="text-lg font-bold">06:25</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">MMCT · Mumbai</div>
+                </div>
+                <div className="flex-1 mx-3 border-t-2 border-dashed border-[var(--accent-blue)]/40" />
+                <div className="text-right">
+                  <div className="text-lg font-bold">12:40</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">ADI · Ahmedabad</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="liquid-glass-pill rounded-2xl p-3.5">
+                <Armchair className="w-4 h-4 text-[var(--accent-blue)] mb-1.5" />
+                <div className="text-xs font-semibold">Berth Selection</div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  1A, 2A, 3A, SL & CC layouts
+                </div>
+              </div>
+              <div className="liquid-glass-pill rounded-2xl p-3.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 mb-1.5" />
+                <div className="text-xs font-semibold">5-Min Seat Lock</div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  Zero double booking
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Feature Highlights */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="liquid-glass rounded-3xl p-5 space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] flex items-center justify-center">
+              <Armchair className="w-5 h-5" />
+            </div>
+            <h2 className="text-sm font-semibold">Interactive Coach Maps</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Pick exact Lower, Middle, Upper, Side, or Window seats across authentic Indian Railway bays.
+            </p>
+          </div>
+          <div className="liquid-glass rounded-3xl p-5 space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
+              <Navigation className="w-5 h-5" />
+            </div>
+            <h2 className="text-sm font-semibold">Where Is My Train</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Track live station-by-station progress, platform numbers, speed, and arrival ETAs.
+            </p>
+          </div>
+          <div className="liquid-glass rounded-3xl p-5 space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center">
+              <Ticket className="w-5 h-5" />
+            </div>
+            <h2 className="text-sm font-semibold">Instant PDF & Saved Pax</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Save frequent co-passengers for one-tap checkout and export or share PDF boarding passes.
+            </p>
+          </div>
+        </section>
+
+        {/* Popular Routes Preview */}
+        <section className="liquid-glass rounded-3xl p-5 sm:p-6 space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            Available Corridors
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_ROUTES.map((r) => (
+              <span
+                key={r.label}
+                className="px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.label}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <footer className="pt-4 border-t border-[var(--glass-border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+          <div>
+            <span className="font-semibold text-[var(--text-primary)]">VeloRail</span> · METIS Winter Project, IIT Gandhinagar
+          </div>
+          <button
+            type="button"
+            onClick={openAuthModal}
+            className="text-[var(--accent-blue)] font-semibold hover:underline cursor-pointer"
+          >
+            Sign In to Access Booking Workspace →
+          </button>
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-7 pb-10">
-      {/* Hero Header */}
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.9 }}
-        className="text-left max-w-3xl pt-2"
+        className="pt-2 flex flex-col md:flex-row md:items-end justify-between gap-4"
       >
-        <h1 className="text-3xl sm:text-4xl font-semibold heading-tight text-[var(--text-primary)]">
-          Book Train Tickets
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)] mt-1.5">
-          Check live berth availability, lock seats for 5 minutes, and get your PNR pass instantly.
-        </p>
+        <div>
+          <h1 className="text-3xl sm:text-4xl font-bold heading-tight text-[var(--text-primary)]">
+            Welcome back{user ? `, ${user.name.split(" ")[0]}` : ""}
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)] mt-1">
+            Search trains, pick your berth, and manage your upcoming journeys.
+          </p>
+        </div>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link
+            href="/track"
+            className="px-4 py-2.5 rounded-2xl liquid-glass-pill text-xs font-semibold text-[var(--text-primary)] hover:bg-white/80 inline-flex items-center gap-2"
+          >
+            <Navigation className="w-3.5 h-3.5 text-[var(--accent-blue)]" />
+            Where Is My Train
+          </Link>
+          <Link
+            href="/bookings"
+            className="px-4 py-2.5 rounded-2xl btn-primary text-xs font-semibold inline-flex items-center gap-2"
+          >
+            <Ticket className="w-3.5 h-3.5" />
+            My Tickets
+          </Link>
+        </div>
       </motion.section>
 
       {/* Floating Liquid Glass Search Capsule */}
       <motion.section
+        id="search-trains"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -311,19 +479,23 @@ export default function HomePage() {
                 {active && (
                   <motion.span
                     layoutId="date-strip-pill"
-                    transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 rounded-2xl bg-white/85 dark:bg-white/15 shadow-sm border border-[var(--glass-border)]"
+                    transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                    className="absolute inset-0 rounded-2xl btn-primary"
                   />
                 )}
                 <div className="relative z-10">
                   <div
                     className={`text-[10px] font-medium uppercase tracking-wider ${
-                      active ? "text-[#0071E3]" : "text-[var(--text-muted)]"
+                      active ? "text-white/85" : "text-[var(--text-muted)]"
                     }`}
                   >
                     {day}
                   </div>
-                  <div className="text-xs font-semibold tabular-nums mt-0.5">
+                  <div
+                    className={`text-xs font-semibold tabular-nums mt-0.5 ${
+                      active ? "text-white" : "text-[var(--text-primary)]"
+                    }`}
+                  >
                     {label}
                   </div>
                 </div>
@@ -349,11 +521,17 @@ export default function HomePage() {
               {sortBy === s.id && (
                 <motion.span
                   layoutId="sort-pill"
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                  className="absolute inset-0 rounded-full bg-white/85 dark:bg-white/15 shadow-sm"
+                  transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                  className="absolute inset-0 rounded-full btn-primary"
                 />
               )}
-              <span className="relative z-10">{s.label}</span>
+              <span
+                className={`relative z-10 transition-colors ${
+                  sortBy === s.id ? "text-white" : "text-[var(--text-secondary)]"
+                }`}
+              >
+                {s.label}
+              </span>
             </button>
           ))}
         </div>
@@ -439,23 +617,23 @@ export default function HomePage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-4 sm:gap-6">
+                      <div className="flex items-center gap-2.5 sm:gap-6">
                         <div>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-xl sm:text-2xl font-semibold tabular-nums">
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-lg sm:text-2xl font-semibold tabular-nums">
                               {train.departureTime}
                             </span>
-                            <span className="text-xs font-bold text-[#0071E3]">
+                            <span className="text-[11px] sm:text-xs font-bold text-[#0071E3]">
                               {srcCode}
                             </span>
                           </div>
-                          <div className="text-xs text-[var(--text-secondary)]">
+                          <div className="text-[11px] sm:text-xs text-[var(--text-secondary)] truncate max-w-[100px] sm:max-w-none">
                             {train.sourceStation}
                           </div>
                         </div>
 
                         {/* Timeline Arc */}
-                        <div className="flex-1 flex flex-col items-center min-w-[110px]">
+                        <div className="flex-1 flex flex-col items-center min-w-[70px] sm:min-w-[110px]">
                           <div className="flex items-center gap-1 text-[11px] text-[var(--text-muted)] tabular-nums mb-1.5">
                             <Clock className="w-3 h-3" />
                             {formatDuration(train.durationMinutes)}
@@ -552,6 +730,24 @@ export default function HomePage() {
           </div>
         )}
       </section>
+
+      {/* Clean Footer */}
+      <footer className="pt-6 border-t border-[var(--glass-border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <div>
+          <span className="font-semibold text-[var(--text-primary)]">VeloRail</span> · METIS Winter Project, IIT Gandhinagar
+        </div>
+        <div className="flex items-center gap-4">
+          <Link href="/track" className="hover:text-[var(--accent-blue)]">
+            Where Is My Train
+          </Link>
+          <Link href="/bookings" className="hover:text-[var(--accent-blue)]">
+            My Bookings
+          </Link>
+          <Link href="/settings" className="hover:text-[var(--accent-blue)]">
+            Settings
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

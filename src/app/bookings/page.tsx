@@ -143,11 +143,17 @@ export default function BookingsPage() {
               {tab === item && (
                 <motion.span
                   layoutId="bookings-filter"
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                  className="absolute inset-0 rounded-full bg-white/85 dark:bg-white/15 shadow-sm"
+                  transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                  className="absolute inset-0 rounded-full btn-primary"
                 />
               )}
-              <span className="relative z-10 capitalize">{item.toLowerCase()}</span>
+              <span
+                className={`relative z-10 capitalize transition-colors ${
+                  tab === item ? "text-white" : "text-[var(--text-secondary)]"
+                }`}
+              >
+                {item.toLowerCase()}
+              </span>
             </button>
           ))}
         </div>

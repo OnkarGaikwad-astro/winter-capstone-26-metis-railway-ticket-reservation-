@@ -120,9 +120,11 @@ export default function SettingsPage() {
         className="liquid-glass-elevated rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] flex items-center justify-center text-lg font-bold">
-            {user ? user.name.charAt(0).toUpperCase() : <User className="w-5 h-5" />}
-          </div>
+          <img
+            src="/spidy_icon.jpg"
+            alt={user ? user.name : "Passenger Avatar"}
+            className="w-14 h-14 rounded-2xl object-cover ring-2 ring-white/85 shadow-sm shrink-0"
+          />
           <div>
             <div className="text-base font-semibold">
               {user ? user.name : "Guest Passenger"}

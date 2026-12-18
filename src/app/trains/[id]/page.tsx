@@ -303,20 +303,32 @@ export default function TrainSeatMapPage({
               {isActive && (
                 <motion.span
                   layoutId="active-coach-pill"
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                  className="absolute inset-0 rounded-xl bg-white/85 dark:bg-white/15 shadow-sm"
+                  transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                  className="absolute inset-0 rounded-xl btn-primary"
                 />
               )}
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold">
+                  <span
+                    className={`text-xs font-semibold ${
+                      isActive ? "text-white" : "text-[var(--text-primary)]"
+                    }`}
+                  >
                     {coach.coachCode} · {coach.travelClass}
                   </span>
-                  <span className="text-xs font-semibold tabular-nums text-[#0071E3]">
+                  <span
+                    className={`text-xs font-semibold tabular-nums ${
+                      isActive ? "text-white/95" : "text-[var(--accent-blue)]"
+                    }`}
+                  >
                     {formatInr(coach.baseFare)}
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] tabular-nums mt-0.5">
+                <div
+                  className={`text-[11px] tabular-nums mt-0.5 ${
+                    isActive ? "text-white/80" : "text-[var(--text-muted)]"
+                  }`}
+                >
                   {coach.availableSeats} / {coach.totalSeats} available
                 </div>
               </div>
@@ -494,7 +506,7 @@ export default function TrainSeatMapPage({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-3xl"
+            className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-3xl"
           >
             <div className="liquid-glass-elevated rounded-3xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-3">

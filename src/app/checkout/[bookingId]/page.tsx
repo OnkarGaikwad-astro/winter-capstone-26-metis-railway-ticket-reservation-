@@ -654,11 +654,15 @@ export default function CheckoutPage({
                   {active && (
                     <motion.span
                       layoutId="pay-method"
-                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-xl bg-white/85 dark:bg-white/15 shadow-sm"
+                      transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                      className="absolute inset-0 rounded-xl btn-primary"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-1">
+                  <span
+                    className={`relative z-10 flex items-center gap-1 transition-colors ${
+                      active ? "text-white" : "text-[var(--text-secondary)]"
+                    }`}
+                  >
                     <Icon className="w-3.5 h-3.5" />
                     {tab.label}
                   </span>

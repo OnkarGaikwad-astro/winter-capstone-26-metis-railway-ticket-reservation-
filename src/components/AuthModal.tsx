@@ -100,11 +100,17 @@ export function AuthModal() {
                   {mode === tab && (
                     <motion.span
                       layoutId="auth-tab"
-                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-white/85 dark:bg-white/15 shadow-sm"
+                      transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                      className="absolute inset-0 rounded-full btn-primary"
                     />
                   )}
-                  <span className="relative z-10 capitalize">{tab}</span>
+                  <span
+                    className={`relative z-10 capitalize transition-colors ${
+                      mode === tab ? "text-white" : "text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    {tab}
+                  </span>
                 </button>
               ))}
             </div>

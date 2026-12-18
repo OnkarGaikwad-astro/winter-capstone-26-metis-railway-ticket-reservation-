@@ -4,6 +4,7 @@ import "./globals.css";
 import { AppProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { AuthModal } from "@/components/AuthModal";
+import { PageTransition } from "@/components/PageTransition";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -62,7 +63,7 @@ export default function RootLayout({
         <AppProvider>
           <Navbar />
           <main className="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-24">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <AuthModal />
         </AppProvider>
