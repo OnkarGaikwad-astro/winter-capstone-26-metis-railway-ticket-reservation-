@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PASSENGER
+  ADMIN
+}
+
+enum TravelClass {
+  CLASS_1A @map("1A")
+  CLASS_2A @map("2A")
+  CLASS_3A @map("3A")
+  SL
+  CC
+}
+
+enum SeatStatus {
+  AVAILABLE
+  HELD
+  BOOKED
+}
+
+enum BookingStatus {
+  HOLDING
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  NETBANKING
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(PASSENGER)
+  createdAt    DateTime  @default(now())
+
+  bookings Booking[]
+
+  @@index([email])
+}
+
+model Train {
+  id              String   @id @default(cuid())
+  trainNumber     String   @unique
+  name            String
+  sourceStation   String
+  destStation     String
+  departureTime   String
+  arrivalTime     String
+  durationMinutes Int
+
+  coaches         Coach[]
+  seatInventories SeatInventory[]
+  bookings        Booking[]
+
+  @@index([sourceStation, destStation])
+}
+
+model Coach {
+  id          String      @id @default(cuid())
+  trainId     String
+  coachCode   String
+  travelClass TravelClass
+  totalSeats  Int
+  baseFare    Int
+
+  train           Train           @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  seatInventories SeatInventory[]
+
+  @@unique([trainId, coachCode])
+  @@index([trainId])
+}
+
+model SeatInventory {
+  id              String     @id @default(cuid())
+  trainId         String
+  coachId         String
+  seatNumber      Int
+  journeyDate     String
+  status          SeatStatus @default(AVAILABLE)
+  heldByBookingId String?
+  holdExpiresAt   DateTime?
+  version         Int        @default(0)
+
+  train        Train         @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  coach        Coach         @relation(fields: [coachId], references: [id], onDelete: Cascade)
+  bookingSeats BookingSeat[]
+
+  @@unique([trainId, coachId, seatNumber, journeyDate])
+  @@index([trainId, journeyDate, status])
+  @@index([coachId, journeyDate])
+  @@index([heldByBookingId])
+  @@index([status, holdExpiresAt])
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  pnr            String        @unique
+  userId         String
+  trainId        String
+  journeyDate    String
+  status         BookingStatus @default(HOLDING)
+  totalAmount    Int
+  idempotencyKey String?       @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  train        Train         @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  bookingSeats BookingSeat[]
+  payments     Payment[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([trainId, journeyDate])
+}
+
+model BookingSeat {
+  id              String @id @default(cuid())
+  bookingId       String
+  seatInventoryId String
+  passengerName   String
+  passengerAge    Int
+  passengerGender String
+
+  booking       Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seatInventory SeatInventory @relation(fields: [seatInventoryId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, seatInventoryId])
+  @@index([bookingId])
+  @@index([seatInventoryId])
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  bookingId      String
+  amount         Int
+  status         PaymentStatus @default(PENDING)
+  method         PaymentMethod
+  idempotencyKey String        @unique
+  createdAt      DateTime      @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
