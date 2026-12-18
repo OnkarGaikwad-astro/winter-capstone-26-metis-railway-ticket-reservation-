@@ -121,7 +121,7 @@ export default function AdminPage() {
         <ShieldAlert className="w-10 h-10 text-amber-500 mx-auto" />
         <h1 className="text-xl font-semibold heading-tight">Admin Access Required</h1>
         <p className="text-xs text-[var(--text-secondary)]">
-          This console is protected by RBAC. Sign in with an <code className="font-semibold">ADMIN</code> account (<code className="font-semibold">admin@velorail.in</code>) to manage trains and inspect live holds.
+          This console is protected by role-based access control. Sign in with an administrator account to manage trains and inspect live holds.
         </p>
         {!user && (
           <button
