@@ -1,12 +1,19 @@
 import { PrismaClient } from "@prisma/client";
 
-export function getResolvedDatabaseUrl(): string | undefined {
-  return (
-    process.env.DATABASE_URL ||
-    process.env.POSTGRES_URL ||
-    process.env.DATABASE_URL_POOLED ||
-    process.env.PRISMA_DATABASE_URL
+function isDirectPostgresUrl(url: string | undefined): url is string {
+  return Boolean(
+    url && (url.startsWith("postgres://") || url.startsWith("postgresql://"))
   );
+}
+
+export function getResolvedDatabaseUrl(): string | undefined {
+  const candidates = [
+    process.env.DATABASE_URL,
+    process.env.DATABASE_URL_POOLED,
+    process.env.POSTGRES_URL,
+    process.env.PRISMA_DATABASE_URL,
+  ];
+  return candidates.find(isDirectPostgresUrl);
 }
 
 const globalForPrisma = globalThis as unknown as {
