@@ -392,6 +392,7 @@ export default function HomePage() {
               <Calendar className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="date"
+                min={getTodayIsoDate()}
                 value={date}
                 onChange={(e) => handleDateSelect(e.target.value)}
                 className="glass-input w-full rounded-2xl pl-10 pr-3 py-2.5 text-sm tabular-nums"

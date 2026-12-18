@@ -12,22 +12,42 @@ export const POPULAR_STATIONS: StationOption[] = [
   { code: "SBC", name: "KSR Bengaluru", city: "Bengaluru" },
   { code: "BSB", name: "Varanasi Jn", city: "Varanasi" },
   { code: "MAS", name: "MGR Chennai Central", city: "Chennai" },
+  { code: "HWH", name: "Howrah Jn", city: "Kolkata" },
 ];
 
 export const QUICK_ROUTES = [
   { source: "Mumbai Central", destination: "Ahmedabad Jn", label: "Mumbai → Ahmedabad" },
   { source: "Ahmedabad Jn", destination: "New Delhi", label: "Ahmedabad → New Delhi" },
+  { source: "Mumbai Central", destination: "New Delhi", label: "Mumbai → New Delhi" },
+  { source: "New Delhi", destination: "Howrah Jn", label: "Delhi → Kolkata" },
   { source: "Pune Jn", destination: "KSR Bengaluru", label: "Pune → Bengaluru" },
   { source: "New Delhi", destination: "Varanasi Jn", label: "Delhi → Varanasi" },
   { source: "KSR Bengaluru", destination: "MGR Chennai Central", label: "Bengaluru → Chennai" },
 ];
 
-export function getTodayIsoDate(): string {
+export function getCurrentIstDateAndTime(): { date: string; time: string } {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  const istParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+
+  const get = (type: string) =>
+    istParts.find((p) => p.type === type)?.value ?? "00";
+  const hour = get("hour") === "24" ? "00" : get("hour");
+  return {
+    date: `${get("year")}-${get("month")}-${get("day")}`,
+    time: `${hour}:${get("minute")}`,
+  };
+}
+
+export function getTodayIsoDate(): string {
+  return getCurrentIstDateAndTime().date;
 }
 
 export function getUpcomingDates(days = 7): string[] {

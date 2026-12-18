@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredHolds, travelClassToLabel } from "@/lib/booking-helpers";
-import { getTodayIsoDate } from "@/lib/stations";
+import { getCurrentIstDateAndTime, getTodayIsoDate } from "@/lib/stations";
 import { isPostgresAvailable } from "@/lib/db-mode";
 import { getDemoStore, releaseDemoExpiredHolds } from "@/lib/demo-store";
 
@@ -20,6 +20,12 @@ export async function GET(request: Request) {
       );
     }
 
+    const istNow = getCurrentIstDateAndTime();
+    if (date < istNow.date) {
+      return NextResponse.json({ trains: [], date }, { status: 200 });
+    }
+    const isToday = date === istNow.date;
+
     if (!(await isPostgresAvailable())) {
       releaseDemoExpiredHolds();
       const store = getDemoStore();
@@ -27,6 +33,9 @@ export async function GET(request: Request) {
 
       const results = store.trains
         .filter((t) => {
+          if (isToday && t.departureTime <= istNow.time) {
+            return false;
+          }
           const matchSrc = source
             ? t.sourceStation.toLowerCase().includes(source.toLowerCase())
             : true;
@@ -131,6 +140,7 @@ export async function GET(request: Request) {
     const now = new Date();
 
     const results = trains
+      .filter((train) => !(isToday && train.departureTime <= istNow.time))
       .map((train) => {
         const classSummaryMap = new Map<
           string,

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAuth, resolvePostgresUserId } from "@/lib/auth";
 import { holdBookingSchema } from "@/lib/validators";
 import { generatePnr } from "@/lib/booking-helpers";
+import { getCurrentIstDateAndTime } from "@/lib/stations";
 import { isPostgresAvailable } from "@/lib/db-mode";
 import { getDemoStore, hydrateDemoBooking } from "@/lib/demo-store";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -62,8 +63,27 @@ export async function POST(request: Request) {
       );
     }
 
+    const istNow = getCurrentIstDateAndTime();
+    if (journeyDate < istNow.date) {
+      return NextResponse.json(
+        { error: "Cannot book seats for a past date" },
+        { status: 400 }
+      );
+    }
+
     if (!(await isPostgresAvailable())) {
       const store = getDemoStore();
+      const targetTrain = store.trains.find((t) => t.id === trainId);
+      if (
+        targetTrain &&
+        journeyDate === istNow.date &&
+        targetTrain.departureTime <= istNow.time
+      ) {
+        return NextResponse.json(
+          { error: "This train has already departed and cannot be booked" },
+          { status: 400 }
+        );
+      }
       const now = new Date();
       const nowMs = now.getTime();
       const targetSeats = uniqueSeatIds.map((id) =>
@@ -168,6 +188,21 @@ export async function POST(request: Request) {
           holdExpiresAt: holdExpiresAt.toISOString(),
         },
         { status: 201 }
+      );
+    }
+
+    const pgTrain = await prisma.train.findUnique({
+      where: { id: trainId },
+      select: { departureTime: true },
+    });
+    if (
+      pgTrain &&
+      journeyDate === istNow.date &&
+      pgTrain.departureTime <= istNow.time
+    ) {
+      return NextResponse.json(
+        { error: "This train has already departed and cannot be booked" },
+        { status: 400 }
       );
     }
 

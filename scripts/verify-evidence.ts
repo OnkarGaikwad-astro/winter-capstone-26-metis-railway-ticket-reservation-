@@ -66,9 +66,14 @@ async function main() {
     const cookieB = await login("aarav@iitgn.ac.in", "User@123");
     const cookieAdmin = await login("admin@velorail.in", "Admin@123");
 
-    const searchRes = await fetch(`${BASE_URL}/api/trains/search`);
+    let searchRes = await fetch(`${BASE_URL}/api/trains/search`);
     assert.equal(searchRes.status, 200);
-    const searchData = await searchRes.json();
+    let searchData = await searchRes.json();
+    if (!searchData.trains || searchData.trains.length === 0) {
+      const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+      searchRes = await fetch(`${BASE_URL}/api/trains/search?date=${tomorrow}`);
+      searchData = await searchRes.json();
+    }
     const train = searchData.trains[0];
     assert.ok(train, "No seeded trains found");
 

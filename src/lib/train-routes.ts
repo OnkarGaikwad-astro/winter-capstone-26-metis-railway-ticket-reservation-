@@ -49,6 +49,43 @@ const ROUTE_STOPS_BY_TRAIN: Record<string, RouteStop[]> = {
     { code: "AJJ", name: "Arakkonam Jn", distanceKm: 293, platform: "PF 2", offsetRatio: 0.82 },
     { code: "MAS", name: "MGR Chennai Central", distanceKm: 362, platform: "PF 7", offsetRatio: 1 },
   ],
+  "12953": [
+    { code: "MMCT", name: "Mumbai Central", distanceKm: 0, platform: "PF 3", offsetRatio: 0 },
+    { code: "ST", name: "Surat", distanceKm: 263, platform: "PF 1", offsetRatio: 0.22 },
+    { code: "BRC", name: "Vadodara Jn", distanceKm: 392, platform: "PF 2", offsetRatio: 0.34 },
+    { code: "RTM", name: "Ratlam Jn", distanceKm: 653, platform: "PF 4", offsetRatio: 0.54 },
+    { code: "KOTA", name: "Kota Jn", distanceKm: 920, platform: "PF 1", offsetRatio: 0.72 },
+    { code: "NZM", name: "Hazrat Nizamuddin", distanceKm: 1377, platform: "PF 3", offsetRatio: 0.96 },
+    { code: "NDLS", name: "New Delhi", distanceKm: 1384, platform: "PF 5", offsetRatio: 1 },
+  ],
+  "22954": [
+    { code: "MMCT", name: "Mumbai Central", distanceKm: 0, platform: "PF 2", offsetRatio: 0 },
+    { code: "VAPI", name: "Vapi", distanceKm: 168, platform: "PF 1", offsetRatio: 0.3 },
+    { code: "ST", name: "Surat", distanceKm: 263, platform: "PF 2", offsetRatio: 0.52 },
+    { code: "BRC", name: "Vadodara Jn", distanceKm: 392, platform: "PF 4", offsetRatio: 0.78 },
+    { code: "ADI", name: "Ahmedabad Jn", distanceKm: 492, platform: "PF 3", offsetRatio: 1 },
+  ],
+  "12009": [
+    { code: "MMCT", name: "Mumbai Central", distanceKm: 0, platform: "PF 4", offsetRatio: 0 },
+    { code: "BVI", name: "Borivali", distanceKm: 30, platform: "PF 5", offsetRatio: 0.1 },
+    { code: "ST", name: "Surat", distanceKm: 263, platform: "PF 1", offsetRatio: 0.52 },
+    { code: "BRC", name: "Vadodara Jn", distanceKm: 392, platform: "PF 2", offsetRatio: 0.78 },
+    { code: "ADI", name: "Ahmedabad Jn", distanceKm: 492, platform: "PF 1", offsetRatio: 1 },
+  ],
+  "12302": [
+    { code: "NDLS", name: "New Delhi", distanceKm: 0, platform: "PF 9", offsetRatio: 0 },
+    { code: "CNB", name: "Kanpur Central", distanceKm: 440, platform: "PF 2", offsetRatio: 0.3 },
+    { code: "PRYJ", name: "Prayagraj Jn", distanceKm: 635, platform: "PF 4", offsetRatio: 0.44 },
+    { code: "DDU", name: "Pt DD Upadhyaya Jn", distanceKm: 787, platform: "PF 1", offsetRatio: 0.56 },
+    { code: "DHN", name: "Dhanbad Jn", distanceKm: 1185, platform: "PF 3", offsetRatio: 0.82 },
+    { code: "HWH", name: "Howrah Jn", distanceKm: 1451, platform: "PF 8", offsetRatio: 1 },
+  ],
+  "20608": [
+    { code: "MAS", name: "MGR Chennai Central", distanceKm: 0, platform: "PF 5", offsetRatio: 0 },
+    { code: "KPD", name: "Katpadi Jn", distanceKm: 130, platform: "PF 2", offsetRatio: 0.36 },
+    { code: "JTJ", name: "Jolarpettai Jn", distanceKm: 214, platform: "PF 1", offsetRatio: 0.58 },
+    { code: "SBC", name: "KSR Bengaluru", distanceKm: 362, platform: "PF 6", offsetRatio: 1 },
+  ],
 };
 
 function parseHHMM(hhmm: string): number {

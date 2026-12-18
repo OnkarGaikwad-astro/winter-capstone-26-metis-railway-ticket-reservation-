@@ -39,12 +39,19 @@ async function main() {
 
   const prisma = new PrismaClient({ datasources: { db: { url: resolvedUrl } } });
   try {
-    const userCount = await prisma.user.count();
-    if (userCount === 0) {
-      console.log("[vercel-db-setup] Empty database detected. Seeding VeloRail initial data...");
+    const [userCount, trainCount] = await Promise.all([
+      prisma.user.count(),
+      prisma.train.count(),
+    ]);
+    if (userCount === 0 || trainCount < 10) {
+      console.log(
+        `[vercel-db-setup] Seeding VeloRail data (users=${userCount}, trains=${trainCount})...`
+      );
       execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env });
     } else {
-      console.log(`[vercel-db-setup] Database already has ${userCount} users. Skipping seed.`);
+      console.log(
+        `[vercel-db-setup] Database already has ${userCount} users and ${trainCount} trains. Skipping seed.`
+      );
     }
   } finally {
     await prisma.$disconnect();
