@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireAuth } from "@/lib/auth";
+import { requireAuth, resolvePostgresUserId } from "@/lib/auth";
 import { confirmBookingSchema } from "@/lib/validators";
 import { isPostgresAvailable } from "@/lib/db-mode";
 import { getDemoStore, hydrateDemoBooking } from "@/lib/demo-store";
@@ -195,6 +195,14 @@ export async function POST(
       );
     }
 
+    const pgUserId = await resolvePostgresUserId(auth.user);
+    if (!pgUserId) {
+      return NextResponse.json(
+        { error: "Session expired. Please sign out and sign in again." },
+        { status: 401 }
+      );
+    }
+
     const outcome = await prisma.$transaction<TxOutcome>(
       async (tx) => {
         // 1. Lock the Booking row to serialize concurrent confirmation attempts
@@ -233,7 +241,7 @@ export async function POST(
         }
 
         // 3. Ownership check
-        if (booking.userId !== auth.user.userId) {
+        if (booking.userId !== pgUserId) {
           return {
             status: 403,
             body: { error: "Forbidden: You do not own this booking" },

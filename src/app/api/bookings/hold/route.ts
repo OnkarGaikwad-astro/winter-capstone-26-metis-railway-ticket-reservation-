@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireAuth } from "@/lib/auth";
+import { requireAuth, resolvePostgresUserId } from "@/lib/auth";
 import { holdBookingSchema } from "@/lib/validators";
 import { generatePnr } from "@/lib/booking-helpers";
 import { isPostgresAvailable } from "@/lib/db-mode";
@@ -171,6 +171,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const pgUserId = await resolvePostgresUserId(auth.user);
+    if (!pgUserId) {
+      return NextResponse.json(
+        { error: "Session expired. Please sign out and sign in again." },
+        { status: 401 }
+      );
+    }
+
     const result = await prisma.$transaction(
       async (tx) => {
         // Row-level pessimistic lock in deterministic order to prevent deadlocks
@@ -251,7 +259,7 @@ export async function POST(request: Request) {
         const booking = await tx.booking.create({
           data: {
             pnr: generatePnr(),
-            userId: auth.user.userId,
+            userId: pgUserId,
             trainId,
             journeyDate,
             status: "HOLDING",

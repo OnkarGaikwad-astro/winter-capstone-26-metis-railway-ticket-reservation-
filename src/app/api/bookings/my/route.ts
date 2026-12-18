@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAuth } from "@/lib/auth";
+import { requireAuth, resolvePostgresUserId } from "@/lib/auth";
 import { releaseExpiredHolds } from "@/lib/booking-helpers";
 import { isPostgresAvailable } from "@/lib/db-mode";
 import {
@@ -27,8 +27,13 @@ export async function GET() {
 
     await releaseExpiredHolds();
 
+    const pgUserId = await resolvePostgresUserId(auth.user);
+    if (!pgUserId) {
+      return NextResponse.json({ bookings: [] }, { status: 200 });
+    }
+
     const bookings = await prisma.booking.findMany({
-      where: { userId: auth.user.userId },
+      where: { userId: pgUserId },
       include: {
         train: true,
         bookingSeats: {

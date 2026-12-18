@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireAuth } from "@/lib/auth";
+import { requireAuth, resolvePostgresUserId } from "@/lib/auth";
 import { isPostgresAvailable } from "@/lib/db-mode";
 import { getDemoStore, hydrateDemoBooking } from "@/lib/demo-store";
 
@@ -69,6 +69,14 @@ export async function POST(
       );
     }
 
+    const pgUserId = await resolvePostgresUserId(auth.user);
+    if (!pgUserId) {
+      return NextResponse.json(
+        { error: "Session expired. Please sign out and sign in again." },
+        { status: 401 }
+      );
+    }
+
     const outcome = await prisma.$transaction(async (tx) => {
       const locked = await tx.$queryRaw<{ id: string }[]>(
         Prisma.sql`SELECT id FROM "Booking" WHERE id = ${bookingId} FOR UPDATE`
@@ -91,7 +99,7 @@ export async function POST(
       }
 
       if (
-        booking.userId !== auth.user.userId &&
+        booking.userId !== pgUserId &&
         auth.user.role !== "ADMIN"
       ) {
         return {

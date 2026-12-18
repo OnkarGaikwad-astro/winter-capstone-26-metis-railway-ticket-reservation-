@@ -2,6 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { UserRole } from "@prisma/client";
+import { prisma } from "./prisma";
 
 export const AUTH_COOKIE_NAME = "velorail_token";
 
@@ -104,4 +105,25 @@ export async function requireAdmin(): Promise<
     };
   }
   return { user: auth.user };
+}
+
+/**
+ * Resolves the authoritative PostgreSQL User ID from a JWT payload.
+ * Handles stale Demo-Mode JWTs (e.g. user_onkar_1) seamlessly after DB seeding
+ * by falling back to email lookup.
+ */
+export async function resolvePostgresUserId(
+  jwtUser: JwtPayload
+): Promise<string | null> {
+  const byId = await prisma.user.findUnique({
+    where: { id: jwtUser.userId },
+    select: { id: true },
+  });
+  if (byId) return byId.id;
+
+  const byEmail = await prisma.user.findUnique({
+    where: { email: jwtUser.email },
+    select: { id: true },
+  });
+  return byEmail?.id ?? null;
 }
