@@ -1,18 +1,18 @@
-import { prisma } from "./prisma";
+import { prisma, getResolvedDatabaseUrl } from "./prisma";
 
 let cachedStatus: { available: boolean; checkedAt: number } | null = null;
 
 /**
- * Checks whether PostgreSQL is reachable AND migrated (User table exists).
- * Falls back to Demo Mode automatically if DATABASE_URL is missing,
- * unreachable, or unmigrated (e.g. fresh Vercel deployment).
+ * Checks whether PostgreSQL is reachable AND migrated + seeded (User table > 0).
+ * Supports DATABASE_URL, POSTGRES_URL, DATABASE_URL_POOLED, and PRISMA_DATABASE_URL.
+ * Falls back to Demo Mode automatically if unconfigured, unreachable, or unseeded.
  */
 export async function isPostgresAvailable(): Promise<boolean> {
   if (process.env.VELORAIL_DEMO_MODE === "true") {
     return false;
   }
 
-  const dbUrl = process.env.DATABASE_URL;
+  const dbUrl = getResolvedDatabaseUrl();
   if (!dbUrl) {
     return false;
   }
