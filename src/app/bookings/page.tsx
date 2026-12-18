@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Ticket, Loader2, XCircle, ArrowRight, AlertTriangle } from "lucide-react";
 import { useApp } from "@/components/ThemeProvider";
@@ -45,6 +46,7 @@ interface BookingItem {
 type FilterTab = "UPCOMING" | "COMPLETED" | "CANCELLED";
 
 export default function BookingsPage() {
+  const router = useRouter();
   const { user, authLoading, openAuthModal } = useApp();
   const [bookings, setBookings] = useState<BookingItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -173,12 +175,13 @@ export default function BookingsPage() {
               <motion.div
                 layout
                 key={b.id}
+                onClick={() => router.push(`/checkout/${b.id}`)}
                 initial={{ opacity: 0, y: 12, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ y: -3, scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                className="liquid-glass liquid-glass-interactive rounded-3xl p-5 space-y-4 flex flex-col justify-between"
+                className="liquid-glass liquid-glass-interactive rounded-3xl p-5 space-y-4 flex flex-col justify-between cursor-pointer"
               >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -236,7 +239,25 @@ export default function BookingsPage() {
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div
+                  className="flex items-center gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Link
+                    href={`/track?train=${b.train.trainNumber}`}
+                    className="px-3 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-blue)]"
+                  >
+                    Track Live
+                  </Link>
+                  {b.status === "CONFIRMED" && (
+                    <Link
+                      href={`/checkout/${b.id}`}
+                      className="px-3.5 py-1.5 rounded-full btn-primary text-xs font-medium inline-flex items-center gap-1"
+                    >
+                      View Ticket
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
                   {b.status === "HOLDING" && (
                     <Link
                       href={`/checkout/${b.id}`}

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { TrainFront, LogOut, ShieldCheck, Ticket, Search, User } from "lucide-react";
+import { TrainFront, LogOut, ShieldCheck, Ticket, Search, User, Navigation, Settings } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 
 export function Navbar() {
@@ -13,7 +13,9 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", label: "Discover", icon: Search, show: true },
+    { href: "/track", label: "Where Is My Train", icon: Navigation, show: true },
     { href: "/bookings", label: "My Bookings", icon: Ticket, show: true },
+    { href: "/settings", label: "Settings", icon: Settings, show: true },
     { href: "/admin", label: "Admin", icon: ShieldCheck, show: user?.role === "ADMIN" },
   ].filter((item) => item.show);
 

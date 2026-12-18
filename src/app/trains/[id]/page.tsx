@@ -9,7 +9,7 @@ import {
   Clock,
   Loader2,
   ShieldCheck,
-  Sparkles,
+  ArrowRight,
   Check,
   Wand2,
 } from "lucide-react";
@@ -529,7 +529,7 @@ export default function TrainSeatMapPage({
                 {holding ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 )}
                 {user ? "Hold Seats & Checkout" : "Sign In to Hold Seats"}
               </motion.button>

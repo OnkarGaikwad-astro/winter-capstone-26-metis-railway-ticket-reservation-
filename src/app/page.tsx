@@ -9,7 +9,6 @@ import {
   MapPin,
   Search,
   Clock,
-  Sparkles,
   ChevronRight,
   TrainFront,
   Wifi,
@@ -141,18 +140,14 @@ export default function HomePage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.9 }}
-        className="text-center max-w-2xl mx-auto pt-2"
+        className="text-left max-w-3xl pt-2"
       >
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-glass-pill text-[11px] font-medium text-[var(--text-secondary)] mb-3.5">
-          <Sparkles className="w-3 h-3 text-[#0071E3]" />
-          Live Inventory · Atomic Seat Locks · Instant PNR
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-semibold heading-tight text-[var(--text-primary)]">
-          Precision rail travel,
-          <span className="block text-[var(--text-secondary)] font-normal mt-1">
-            crafted for effortless journeys.
-          </span>
+        <h1 className="text-3xl sm:text-4xl font-semibold heading-tight text-[var(--text-primary)]">
+          Book Train Tickets
         </h1>
+        <p className="text-sm text-[var(--text-secondary)] mt-1.5">
+          Check live berth availability, lock seats for 5 minutes, and get your PNR pass instantly.
+        </p>
       </motion.section>
 
       {/* Floating Liquid Glass Search Capsule */}
@@ -534,13 +529,21 @@ export default function HomePage() {
                         ))}
                       </div>
 
-                      <Link
-                        href={`/trains/${train.id}?date=${train.journeyDate}`}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl btn-primary text-xs font-medium"
-                      >
-                        Select Seats
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={`/track?train=${train.trainNumber}`}
+                          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl liquid-glass-pill text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-blue)] transition-colors"
+                        >
+                          Track Live
+                        </Link>
+                        <Link
+                          href={`/trains/${train.id}?date=${train.journeyDate}`}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl btn-primary text-xs font-medium"
+                        >
+                          Select Seats
+                          <ChevronRight className="w-4 h-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </motion.div>

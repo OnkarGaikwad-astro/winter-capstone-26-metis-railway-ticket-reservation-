@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Loader2, Sparkles } from "lucide-react";
+import { X, Loader2, KeyRound } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 
 export function AuthModal() {
@@ -173,8 +173,8 @@ export function AuthModal() {
 
             <div className="mt-5 pt-4 border-t border-[var(--glass-border)]">
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] mb-2">
-                <Sparkles className="w-3 h-3 text-[#0071E3]" />
-                Quick-fill Seeded Accounts
+                <KeyRound className="w-3 h-3 text-[#0066cc]" />
+                Demo Accounts
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <button
